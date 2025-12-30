@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صفحة التسجيل</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+
+</head>
+<body onload="getStudentData()">
+        <div id="data"></div>
+    <script>
+ async function getStudentData() {
+    
+      const dataDiv = document.getElementById("data");
+      dataDiv.innerHTML = '';
+      let apiUrl = "https://localhost:7208/api/Student/GetStudentList";
+      try {
+        const token = localStorage.getItem('access_token');
+        const response = await fetch(apiUrl, {
+          method: "GET",
+          headers: {
+            "Authorization": 'Bearer ' + token,
+            "Content-Type": "application/json"
+          }
+        });
+        debugger;
+        if (response.ok) {
+          const data = await response.json();
+          data.forEach(item => {
+            dataDiv.innerHTML = dataDiv.innerHTML +
+            `
+                <div>
+                    <h4> ${item.fullName} </h4>
+                    <p> ${item.email}<p/>
+                    <hr>
+                </div>
+            `
+          });
+        }
+      } catch (error) {
+
+      }
+    }
+
+    </script>
+</body>
+</html>

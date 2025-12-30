@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="login-container">
+    <h1>تسجيل الدخول</h1>
+    <form id="loginForm">
+      <div class="input-field">
+        <input type="text" id="username" placeholder="اسم المستخدم" required>
+      </div>
+      <div class="input-field">
+        <input type="password" id="password" name="password" placeholder="كلمة المرور" required>
+      </div>
+      <button type="submit" class="btn">دخول</button>
+    </form>
+    <div class="footer">
+      <p>ليس لديك حساب؟ <a href="signup.html">سجّل هنا</a></p>
+    </div>
+    <p id="message" style="color:red; text-align:center; margin-top:10px;"></p>
+  </div>
+
+  <script>
+
+let list= [
+  {
+    id:1,
+    name: "test 1"
+  },
+  {
+    id:2,
+    name: "test 2"
+  }
+]
+list.forEach((item) => {
+
+})
+ async function callLoginApi(e) {
+      e.preventDefault(); // منع إعادة تحميل الصفحة
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      let body = 
+      {
+        email : username,
+        password : password
+      };
+
+      let apiUrl = "https://localhost:7208/api/auth/login";
+      try {
+        const response = await fetch(apiUrl, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(body)
+        });
+        debugger;
+        if (response.ok) {
+          const data = await response.json();
+          if(data != null){
+            localStorage.setItem('access_token', data.accessToken);
+            window.location.href = 'index.html';
+          }
+        } else {
+          message.style.color = "red";
+          message.textContent ="اسم المستخدم أو كلمة المرور خاطئة!";
+        }
+      } catch (error) {
+        message.style.color = "red";
+        message.textContent = "حدث خطأ أثناء تسجيل الدخول. حاول مرة أخرى.";
+        console.error("Login error:", error);
+      }
+    }
+
+    const loginForm = document.getElementById("loginForm");
+    const message = document.getElementById("message");
+
+
+    loginForm.addEventListener("submit", callLoginApi);
+  </script>
+</body>
+</html>
